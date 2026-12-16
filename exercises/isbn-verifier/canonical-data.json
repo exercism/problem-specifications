@@ -7,7 +7,7 @@
   "cases": [
     {
       "uuid": "0caa3eac-d2e3-4c29-8df8-b188bc8c9292",
-      "description": "valid isbn",
+      "description": "valid ISBN",
       "property": "isValid",
       "input": {
         "isbn": "3-598-21508-8"
@@ -16,7 +16,7 @@
     },
     {
       "uuid": "19f76b53-7c24-45f8-87b8-4604d0ccd248",
-      "description": "invalid isbn check digit",
+      "description": "invalid ISBN check digit",
       "property": "isValid",
       "input": {
         "isbn": "3-598-21508-9"
@@ -25,7 +25,7 @@
     },
     {
       "uuid": "4164bfee-fb0a-4a1c-9f70-64c6a1903dcd",
-      "description": "valid isbn with a check digit of 10",
+      "description": "valid ISBN with a check digit of 10",
       "property": "isValid",
       "input": {
         "isbn": "3-598-21507-X"
@@ -43,7 +43,7 @@
     },
     {
       "uuid": "9416f4a5-fe01-4b61-a07b-eb75892ef562",
-      "description": "invalid check digit in isbn is not treated as zero",
+      "description": "invalid check digit in ISBN is not treated as zero",
       "property": "isValid",
       "input": {
         "isbn": "4-598-21507-B"
@@ -52,7 +52,7 @@
     },
     {
       "uuid": "c19ba0c4-014f-4dc3-a63f-ff9aefc9b5ec",
-      "description": "invalid character in isbn is not treated as zero",
+      "description": "invalid character in ISBN is not treated as zero",
       "property": "isValid",
       "input": {
         "isbn": "3-598-P1581-X"
@@ -88,7 +88,7 @@
     },
     {
       "uuid": "f6294e61-7e79-46b3-977b-f48789a4945b",
-      "description": "valid isbn without separating dashes",
+      "description": "valid ISBN without separating dashes",
       "property": "isValid",
       "input": {
         "isbn": "3598215088"
@@ -97,7 +97,7 @@
     },
     {
       "uuid": "185ab99b-3a1b-45f3-aeec-b80d80b07f0b",
-      "description": "isbn without separating dashes and X as check digit",
+      "description": "ISBN without separating dashes and X as check digit",
       "property": "isValid",
       "input": {
         "isbn": "359821507X"
@@ -106,7 +106,7 @@
     },
     {
       "uuid": "7725a837-ec8e-4528-a92a-d981dd8cf3e2",
-      "description": "isbn without check digit and dashes",
+      "description": "ISBN without check digit and dashes",
       "property": "isValid",
       "input": {
         "isbn": "359821507"
@@ -115,7 +115,7 @@
     },
     {
       "uuid": "47e4dfba-9c20-46ed-9958-4d3190630bdf",
-      "description": "too long isbn and no dashes",
+      "description": "too long ISBN and no dashes",
       "property": "isValid",
       "input": {
         "isbn": "3598215078X"
@@ -124,7 +124,7 @@
     },
     {
       "uuid": "737f4e91-cbba-4175-95bf-ae630b41fb60",
-      "description": "too short isbn",
+      "description": "too short ISBN",
       "property": "isValid",
       "input": {
         "isbn": "00"
@@ -133,7 +133,7 @@
     },
     {
       "uuid": "5458a128-a9b6-4ff8-8afb-674e74567cef",
-      "description": "isbn without check digit",
+      "description": "ISBN without check digit",
       "property": "isValid",
       "input": {
         "isbn": "3-598-21507"
@@ -151,7 +151,7 @@
     },
     {
       "uuid": "94610459-55ab-4c35-9b93-ff6ea1a8e562",
-      "description": "empty isbn",
+      "description": "empty ISBN",
       "property": "isValid",
       "input": {
         "isbn": ""
@@ -179,7 +179,7 @@
     {
       "uuid": "daad3e58-ce00-4395-8a8e-e3eded1cdc86",
       "description": "invalid characters are not ignored before checking length",
-      "comments": ["Catch invalid characters in an otherwise valid isbn"],
+      "comments": ["Catch invalid characters in an otherwise valid ISBN"],
       "property": "isValid",
       "input": {
         "isbn": "3598P215088"
@@ -188,7 +188,7 @@
     },
     {
       "uuid": "fb5e48d8-7c03-4bfb-a088-b101df16fdc3",
-      "description": "input is too long but contains a valid isbn",
+      "description": "input is too long but contains a valid ISBN",
       "property": "isValid",
       "input": {
         "isbn": "98245726788"
