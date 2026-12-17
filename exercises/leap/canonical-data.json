@@ -3,7 +3,7 @@
   "cases": [
     {
       "uuid": "6466b30d-519c-438e-935d-388224ab5223",
-      "description": "year not divisible by 4 in common year",
+      "description": "year not divisible by 4 is not a leap year",
       "property": "leapYear",
       "input": {
         "year": 2015
@@ -12,7 +12,7 @@
     },
     {
       "uuid": "ac227e82-ee82-4a09-9eb6-4f84331ffdb0",
-      "description": "year divisible by 2, not divisible by 4 in common year",
+      "description": "year divisible by 2, not divisible by 4 is not a leap year",
       "property": "leapYear",
       "input": {
         "year": 1970
@@ -21,7 +21,7 @@
     },
     {
       "uuid": "4fe9b84c-8e65-489e-970b-856d60b8b78e",
-      "description": "year divisible by 4, not divisible by 100 in leap year",
+      "description": "year divisible by 4, not divisible by 100 is a leap year",
       "property": "leapYear",
       "input": {
         "year": 1996
@@ -39,7 +39,7 @@
     },
     {
       "uuid": "78a7848f-9667-4192-ae53-87b30c9a02dd",
-      "description": "year divisible by 100, not divisible by 400 in common year",
+      "description": "year divisible by 100, not divisible by 400 is not a leap year",
       "property": "leapYear",
       "input": {
         "year": 2100
@@ -57,7 +57,7 @@
     },
     {
       "uuid": "42ee56ad-d3e6-48f1-8e3f-c84078d916fc",
-      "description": "year divisible by 400 is leap year",
+      "description": "year divisible by 400 is a leap year",
       "property": "leapYear",
       "input": {
         "year": 2000
@@ -75,7 +75,7 @@
     },
     {
       "uuid": "c30331f6-f9f6-4881-ad38-8ca8c12520c1",
-      "description": "year divisible by 200, not divisible by 400 in common year",
+      "description": "year divisible by 200, not divisible by 400 is not a leap year",
       "property": "leapYear",
       "input": {
         "year": 1800
