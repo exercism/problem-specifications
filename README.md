@@ -4,7 +4,7 @@ Repository for practice exercises to be used across tracks.
 This includes both problem statements available as markdown and test data as JSON described below.
 Note that tracks are not _required_ to use these exercises and some may be more or less appropriate to the given language.
 
-See the [new track roadmap](https://exercism.org/docs/building/tracks/new) for full details on setting up a new track.
+See the [new track roadmap] for full details on setting up a new track.
 
 ## Reviewing Guidelines
 
@@ -49,17 +49,21 @@ Test data can be incorporated into a track's test suites manually or extracted b
 - Exercises _must_ contain tests that cover the public interface of the exercise (also thought of as "application tests").
 - Exercises _may_ contain tests that cover the private or lower-level interface of the exercise (sometimes referred to as "library tests").
 
-- Test cases are immutable, which means that once a test case has been added, it never changes. There are some exceptions:
+- Test cases are immutable, which means that once a test case has been added, it never changes.
+  There are some exceptions:
   - The `comments` field _can_ be mutated and thus does not require adding a new test case when changing its value.
   - The `description` field _can_ be mutated and thus does not require adding a new test case when changing its value.
-  - The `scenarios` field _can_ be mutated additively, by adding new scenarios. Existing scenarios must not be changed or removed. Adding new scenarios thus does not require adding a new test case.
+  - The `scenarios` field _can_ be mutated additively, by adding new scenarios.
+    Existing scenarios must not be changed or removed.
+    Adding new scenarios thus does not require adding a new test case.
 - Test cases _must_ all be considered optional, insomuch that a track should determine per test case whether to implement it or not.
-- Each test case has a [UUID (v4)](https://en.wikipedia.org/wiki/Universally_unique_identifier) to uniquely identify it.
-- If tracks automatically generate test suites from test data, they _must_ do that based on an explicit list of test cases to include/exclude. Test cases must be identified by their UUID, and we'll provide tooling to help keep track of which test cases to include/exclude.
+- Each test case has a [UUID (v4)][uuid-v4] to uniquely identify it.
+- If tracks automatically generate test suites from test data, they _must_ do that based on an explicit list of test cases to include/exclude.
+  Test cases must be identified by their UUID, and we'll provide tooling to help keep track of which test cases to include/exclude.
 
 ## Test Data Format
 
-The file format is described in [canonical-data.schema.json](./canonical-data.schema.json), but it is easier to understand with an example:
+The file format is described in [canonical-data.schema.json], but it is easier to understand with an example:
 
 ```json
 {
@@ -159,17 +163,22 @@ The file format is described in [canonical-data.schema.json](./canonical-data.sc
 
 An optional field to allow for selectively including/excluding test cases based on a property of the test case (such as using big integers).
 
-- The `scenarios` field can use one or more of a predefined set of values, which are defined in a [`SCENARIOS.txt`](./SCENARIOS.txt) file.
-- The `scenarios` field can be mutated additively, by adding new scenarios. Existing scenarios must not be changed or removed. Adding new scenarios does therefore does not mean adding a new test case.
-- Library tests should have a `library-test` scenario added to allow for easy including/excluding of library tests. Application tests won't have their own scenario, as they must be included and should not be filtered on.
+- The `scenarios` field can use one or more of a predefined set of values, which are defined in a [`SCENARIOS.txt`][scenarios] file.
+- The `scenarios` field can be mutated additively, by adding new scenarios.
+  Existing scenarios must not be changed or removed.
+  Adding new scenarios does therefore does not mean adding a new test case.
+- Library tests should have a `library-test` scenario added to allow for easy including/excluding of library tests.
+  Application tests won't have their own scenario, as they must be included and should not be filtered on.
 
 ## Changing Tests
 
-As test cases are immutable, a "bug fix" requires adding a new test case. We'll add metadata to test cases to link a re-implementation of a test case to the re-implemented test case.
+As test cases are immutable, a "bug fix" requires adding a new test case.
+We'll add metadata to test cases to link a re-implementation of a test case to the re-implemented test case.
 
 - Re-implemented test cases _must_ have a `reimplements` field which contains the UUID of the test case that was re-implemented.
 - Re-implemented test cases _must_ use the `comments` field to explain why a test case was re-implemented (e.g. "Expected value is changed to 2").
-- Track generators _should not_ automatically select the "latest" version of a test case by looking at the "reimplements" hierarchy. We recommend each track to make this a manual action, as the re-implemented test case might actually make less sense for a track.
+- Track generators _should not_ automatically select the "latest" version of a test case by looking at the "reimplements" hierarchy.
+  We recommend each track to make this a manual action, as the re-implemented test case might actually make less sense for a track.
 
 This is an example of what a re-implementation looks like:
 
@@ -201,11 +210,13 @@ This is an example of what a re-implementation looks like:
 ## Track Data
 
 Exercism deliberately requires that every exercise has its own copy of certain files (like `.docs/instructions.md`).
-There is a tool called [configlet](https://github.com/exercism/configlet), which can check that Practice Exercises on a track are in sync with the `problem-specifications` source, and can update them when updates are available.
+There is a tool called [configlet], which can check that Practice Exercises on a track are in sync with the `problem-specifications` source, and can update them when updates are available.
 
 ### Track Test Data
 
-If a track implements an exercise for which test data exists, the exercise _must_ contain a `.meta/tests.toml` file. The goal of this file is to keep track of which tests are implemented by the exercise. Tests in this file are identified by their UUID and each test has a boolean value that indicates if it is implemented by that exercise.
+If a track implements an exercise for which test data exists, the exercise _must_ contain a `.meta/tests.toml` file.
+The goal of this file is to keep track of which tests are implemented by the exercise.
+Tests in this file are identified by their UUID and each test has a boolean value that indicates if it is implemented by that exercise.
 
 A `tests.toml` file for a track's `two-fer` exercise might contain:
 
@@ -228,7 +239,7 @@ If a track uses a _test generator_ to generate an exercise's test suite, it _mus
 
 ### Track Data Tooling
 
-To make it easy to keep the data in the track exercises up to date, the [`configlet` application](https://github.com/exercism/configlet) provides a `sync` command.
+To make it easy to keep the data in the track exercises up to date, the [`configlet` application][configlet] provides a `sync` command.
 There are three kinds of data that can be updated from `problem-specifications`: documentation, metadata, and tests.
 
 A plain `configlet sync` makes no changes to the track, and checks every data kind for every exercise.
@@ -248,19 +259,22 @@ configlet sync --tests include --exercise foo --update
 
 or the short form `configlet sync --tests include -e foo -u`.
 
-Refer to the [documentation for configlet sync](https://exercism.org/docs/building/configlet/sync) for more details on the various command options.
+Refer to the [documentation for configlet sync][configlet-sync] for more details on the various command options.
 
 The `sync` command operates on Practice Exercises that are in the track-level `config.json` file.
 If you are adding an exercise that has canonical data to a track, first add that exercise to the track-level `config.json`, and then run a `configlet sync` command to create the corresponding `tests.toml` file.
 
-To download the latest version of the `configlet` tool, please run the [`fetch-configlet`](https://github.com/exercism/configlet/blob/main/scripts/fetch-configlet) bash script or the [`fetch-configlet.ps1`](https://github.com/exercism/configlet/blob/main/scripts/fetch-configlet.ps1) PowerShell script (Windows only). At least one of these scripts should already exist in every track repo's `bin` directory - the script will also download `configlet` to this location. You can then sync the tests by running `./bin/configlet sync` (on macOS/Linux/similar) or `.\bin\configlet.exe sync` (on Windows).
+To download the latest version of the `configlet` tool, please run the [`fetch-configlet`][fetch-configlet] bash script or the [`fetch-configlet.ps1`][fetch-configlet.ps1] PowerShell script (Windows only).
+At least one of these scripts should already exist in every track repo's `bin` directory - the script will also download `configlet` to this location.
+You can then sync the tests by running `./bin/configlet sync` (on macOS/Linux/similar) or `.\bin\configlet.exe sync` (on Windows).
 
 ## Conventions
 
 There are also some conventions that must be followed:
 
-- Descriptions should not simply explain **what** each case is (that is redundant information) but also **why** each case is there. For example, what kinds of implementation mistakes might this case help us find?
-- All keys should follow the [lowerCamelCase](https://wiki.c2.com/?LowerCamelCase) convention.
+- Descriptions should not simply explain **what** each case is (that is redundant information) but also **why** each case is there.
+  For example, what kinds of implementation mistakes might this case help us find?
+- All keys should follow the [lowerCamelCase] convention.
 - If the input is valid but there is no result for the input, the value at `"expected"` should be `null`.
 - If an error is expected (because the input is invalid, or any other reason), the value at `"expected"` should be an object containing exactly one property, `"error"`, whose value is a string.
   - The string should explain why the error would occur.
@@ -268,7 +282,7 @@ There are also some conventions that must be followed:
 
 ## Validation
 
-`canonical.json` files can be validated against its schema using [https://www.jsonschemavalidator.net/](https://www.jsonschemavalidator.net/) with...
+`canonical.json` files can be validated against its schema using [https://www.jsonschemavalidator.net/][jsonschemavalidator] with...
 
 ```json
 {
@@ -280,14 +294,14 @@ There are also some conventions that must be followed:
 
 When creating a new exercise the design team needs to be informed so that a new glyph can be created.
 
-- An issue should be opened in [exercism/website-icons](https://github.com/exercism/website-icons/issues) after a PR has been opened in problem-specifications.
+- An issue should be opened in [exercism/website-icons][exercism-website-icons] after a PR has been opened in problem-specifications.
 - This issue should reference the PR in problem-specifications.
 
 ## Automated Tests
 
-`canonical-data.json` for each exercise is checked for compliance against the [canonical-data.schema.json](canonical-data.schema.json).
+`canonical-data.json` for each exercise is checked for compliance against the [canonical-data.schema.json][canonical-data.schema.json].
 In order to run these tests, you will need to have `yarn` installed on your system.
-Follow [the official Yarn installation directions](https://yarnpkg.com/getting-started/install).
+Follow [the official Yarn installation directions][yarnpkg-install].
 
 Install the required packages:
 
@@ -308,3 +322,16 @@ yarn run test-one exercises/<exercise>/canonical-data.json
 ```
 
 Replace `<exercise>` by the name of exercise which you want to check.
+
+[new track roadmap]: https://exercism.org/docs/building/tracks/new
+[uuid-v4]: https://en.wikipedia.org/wiki/Universally_unique_identifier
+[canonical-data.schema.json]: ./canonical-data.schema.json
+[scenarios]: ./SCENARIOS.txt
+[configlet]: https://github.com/exercism/configlet
+[configlet-sync]: https://exercism.org/docs/building/configlet/sync
+[fetch-configlet]: https://github.com/exercism/configlet/blob/main/scripts/fetch-configlet
+[fetch-configlet.ps1]: https://github.com/exercism/configlet/blob/main/scripts/fetch-configlet.ps1
+[lowerCamelCase]: https://wiki.c2.com/?LowerCamelCase
+[jsonschemavalidator]: https://www.jsonschemavalidator.net/
+[exercism-website-icons]: https://github.com/exercism/website-icons/issues
+[yarnpkg-install]: https://yarnpkg.com/getting-started
