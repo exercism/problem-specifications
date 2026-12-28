@@ -234,6 +234,28 @@
             "The noble Chief Achilles from the son",
             "Of Atreus, Agamemnon, King of men."
           ]
+        },
+        {
+          "uuid": "7b10ed75-0bc4-4d03-af17-c99c27704dd6",
+          "description": "One file, match a whole line ignoring case and preserve its spelling",
+          "property": "grep",
+          "input": {
+            "pattern": "of atreus, agamemnon, king of men.",
+            "flags": ["-i", "-x"],
+            "files": ["iliad.txt"]
+          },
+          "expected": ["Of Atreus, Agamemnon, King of men."]
+        },
+        {
+          "uuid": "6dd15c1e-7c2e-46fe-8e35-6cc601964ec4",
+          "description": "One file, reject a partial match even when ignoring case",
+          "property": "grep",
+          "input": {
+            "pattern": "agamemnon",
+            "flags": ["-i", "-x"],
+            "files": ["iliad.txt"]
+          },
+          "expected": []
         }
       ]
     },
