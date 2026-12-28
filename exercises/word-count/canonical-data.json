@@ -215,6 +215,42 @@
         "can": 1,
         "can't": 2
       }
+    },
+    {
+      "uuid": "804d08b3-576f-417d-aa41-c347e0aaf758",
+      "description": "count repeated words across changes in case and punctuation",
+      "property": "countWords",
+      "input": {
+        "sentence": "You come back, you hear me? DO YOU HEAR ME?"
+      },
+      "expected": {
+        "back": 1,
+        "come": 1,
+        "do": 1,
+        "hear": 2,
+        "me": 2,
+        "you": 3
+      }
+    },
+    {
+      "uuid": "6c8a1c00-7bba-4090-973a-8347bfc1eb2e",
+      "description": "distinguish contractions from quoted words in the example subtitle",
+      "property": "countWords",
+      "input": {
+        "sentence": "\"That's the password: 'PASSWORD 123'!\", cried the Special Agent.\nSo I fled."
+      },
+      "expected": {
+        "123": 1,
+        "agent": 1,
+        "cried": 1,
+        "fled": 1,
+        "i": 1,
+        "password": 2,
+        "so": 1,
+        "special": 1,
+        "that's": 1,
+        "the": 2
+      }
     }
   ]
 }
