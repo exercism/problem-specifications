@@ -128,6 +128,7 @@
         "input-validation",
         "library-test",
         "local-scope",
+        "memoization",
         "random",
         "runtime-validation",
         "unicode"
