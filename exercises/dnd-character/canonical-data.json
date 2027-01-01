@@ -194,6 +194,7 @@
     {
       "uuid": "2ca77b9b-c099-46c3-a02c-0d0f68ffa0fe",
       "description": "each ability is only calculated once",
+      "scenarios": ["memoization"],
       "property": "strength",
       "input": {},
       "expected": "strength == strength"
@@ -205,6 +206,7 @@
       "comments": [
         "Expected values were changed to cover all character abilities"
       ],
+      "scenarios": ["memoization"],
       "property": "character",
       "input": {},
       "expected": {
